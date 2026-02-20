@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reminders Pager — Browse your Apple Reminders from your Home Screen</title>
-  <meta name="description" content="Reminders Pager is a free iOS widget that lets you page through your Apple Reminders list directly on your Home Screen." />
+  <meta name="description" content="Reminders Pager is a free iOS widget that lets you page through your entire Apple Reminders list directly on your Home Screen." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #f5f5f7;
-      --white: #ffffff;
-      --surface: #ffffff;
-      --border: #e0e0e5;
-      --accent: #FF6B35;
-      --accent-soft: #fff3ee;
-      --blue: #007AFF;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --subtle: #f2f2f7;
-      --radius: 18px;
-      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --bg:       #1c1c1e;
+      --surface:  #2c2c2e;
+      --surface2: #3a3a3c;
+      --border:   #48484a;
+      --blue:     #0A84FF;
+      --blue-dim: rgba(10,132,255,0.18);
+      --blue-border: rgba(10,132,255,0.35);
+      --text:     #f5f5f7;
+      --muted:    #98989d;
+      --card-bg:  #ebebf0;
+      --card-text:#1c1c1e;
+      --radius:   18px;
     }
 
     html { scroll-behavior: smooth; }
@@ -33,13 +33,13 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Nav ── */
+    /* ─── Nav ─── */
     nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 1rem 2rem;
-      background: rgba(245,245,247,0.85);
+      background: rgba(28,28,30,0.88);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
@@ -59,16 +59,10 @@
       letter-spacing: -0.02em;
     }
 
-    .logo-icon {
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(145deg, #FF8C42, #FF5722);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      box-shadow: 0 2px 8px rgba(255,87,34,0.35);
+    .logo img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
     }
 
     .nav-links {
@@ -87,12 +81,12 @@
 
     .nav-links a:hover { color: var(--text); }
 
-    .appstore-btn {
+    .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--text);
-      color: var(--white);
+      gap: 0.45rem;
+      background: var(--blue);
+      color: #fff;
       text-decoration: none;
       padding: 0.5rem 1.1rem;
       border-radius: 999px;
@@ -101,57 +95,58 @@
       transition: opacity 0.2s, transform 0.2s;
     }
 
-    .appstore-btn:hover { opacity: 0.82; transform: translateY(-1px); }
+    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
 
-    /* ── Hero ── */
+    /* ─── Hero ─── */
     .hero {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5rem;
-      padding: 5rem 2rem 4rem;
-      max-width: 1100px;
+      padding: 5rem 2rem 5rem;
+      max-width: 1120px;
       margin: 0 auto;
       flex-wrap: wrap;
     }
 
-    .hero-copy { flex: 1; min-width: 280px; max-width: 480px; }
+    .hero-copy {
+      flex: 1;
+      min-width: 280px;
+      max-width: 500px;
+    }
 
     .platform-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: var(--accent-soft);
-      border: 1px solid rgba(255,107,53,0.25);
-      color: var(--accent);
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.3rem 0.75rem;
+      padding: 0.3rem 0.8rem;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.4rem;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
       font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-      color: var(--text);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.1rem;
     }
 
-    .hero h1 em {
-      font-style: normal;
-      color: var(--accent);
-    }
+    .hero h1 .accent { color: var(--blue); }
 
     .hero-desc {
       color: var(--muted);
       font-size: 1.05rem;
-      line-height: 1.65;
+      line-height: 1.7;
       margin-bottom: 2rem;
+      max-width: 420px;
     }
 
     .hero-actions {
@@ -165,18 +160,19 @@
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: var(--text);
-      color: var(--white);
+      background: var(--blue);
+      color: #fff;
       text-decoration: none;
-      padding: 0.75rem 1.5rem;
+      padding: 0.8rem 1.6rem;
       border-radius: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       transition: all 0.2s;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 20px rgba(10,132,255,0.4);
     }
 
-    .btn-appstore:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+    .btn-appstore:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(10,132,255,0.5); }
 
     .btn-appstore svg { width: 20px; height: 20px; fill: currentColor; }
 
@@ -186,177 +182,196 @@
       font-weight: 500;
     }
 
-    /* ── Widget mockup ── */
+    /* ─── Widget Mockup ─── */
     .hero-visual {
       flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
+      position: relative;
     }
 
     .homescreen {
-      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      border-radius: 36px;
-      padding: 1.5rem 1rem;
-      width: 280px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08);
+      background: linear-gradient(160deg, #2a2a2e 0%, #1a1a1e 100%);
+      border-radius: 40px;
+      padding: 1.5rem 1.2rem 1.5rem;
+      width: 296px;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.55),
+        0 0 0 1px rgba(255,255,255,0.07),
+        inset 0 1px 0 rgba(255,255,255,0.06);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .hs-time {
       text-align: center;
-      color: rgba(255,255,255,0.9);
-      font-size: 0.7rem;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.68rem;
       font-weight: 500;
-      padding-bottom: 0.25rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
 
-    /* Medium widget */
-    .widget {
-      background: rgba(255,255,255,0.12);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 0.9rem 1rem;
+    /* the widget card - matches icon's light card on dark bg */
+    .widget-card {
+      background: #ebebf0;
+      border-radius: 22px;
+      padding: 1rem 1rem 0.75rem;
       width: 100%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     }
 
-    .widget-header {
+    .wc-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
     }
 
-    .widget-title {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.65rem;
+    .wc-list-name {
+      font-size: 0.62rem;
       font-weight: 700;
-      color: rgba(255,255,255,0.6);
+      color: #48484a;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
 
-    .widget-title-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #FF6B35;
-    }
-
-    .widget-nav {
+    /* paging arrows — styled exactly like the icon */
+    .wc-arrows {
       display: flex;
-      gap: 0.3rem;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .widget-nav button {
-      background: rgba(255,255,255,0.15);
-      border: none;
-      color: rgba(255,255,255,0.8);
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      font-size: 10px;
-      cursor: default;
+    .arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: default;
     }
 
-    .reminder-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.28rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
+    .arrow-btn.up {
+      border: 2px solid #1c1c1e;
+      background: transparent;
+      color: #1c1c1e;
     }
 
-    .reminder-row:last-child { border-bottom: none; }
+    .arrow-btn.down {
+      background: var(--blue);
+      border: none;
+      color: #fff;
+    }
 
-    .rem-circle {
+    .arrow-btn svg {
       width: 14px;
       height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wc-rows { display: flex; flex-direction: column; }
+
+    .wc-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.32rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+
+    .wc-row:last-child { border-bottom: none; }
+
+    .wc-circle {
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.45);
+      border: 1.8px solid #48484a;
       flex-shrink: 0;
     }
 
-    .rem-circle.done {
-      background: #FF6B35;
-      border-color: #FF6B35;
+    .wc-circle.done {
+      background: var(--blue);
+      border-color: var(--blue);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-size: 8px;
     }
 
-    .rem-text {
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.85);
+    .wc-circle.done svg {
+      width: 9px;
+      height: 9px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wc-label {
+      font-size: 0.72rem;
       font-weight: 500;
+      color: #1c1c1e;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .rem-text.done { text-decoration: line-through; opacity: 0.5; }
+    .wc-label.done { text-decoration: line-through; color: #98989d; }
 
-    .widget-page {
+    .wc-page-indicator {
       text-align: center;
-      font-size: 0.55rem;
-      color: rgba(255,255,255,0.35);
-      margin-top: 0.4rem;
+      font-size: 0.56rem;
+      color: #98989d;
+      margin-top: 0.45rem;
+      font-weight: 500;
       letter-spacing: 0.04em;
     }
 
-    /* small app icons row */
+    /* app icon row */
     .hs-icons {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.5rem;
-      padding: 0 0.25rem;
+      padding: 0 0.1rem;
     }
 
     .app-icon {
-      width: 100%;
       aspect-ratio: 1;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
+      background: var(--surface2);
     }
 
-    /* ── How it works ── */
+    /* ─── Section shared ─── */
     .section {
-      padding: 4.5rem 1.5rem;
-      max-width: 1000px;
+      padding: 5rem 1.5rem;
+      max-width: 1060px;
       margin: 0 auto;
     }
 
     .eyebrow {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
+      letter-spacing: 0.12em;
+      color: var(--blue);
       margin-bottom: 0.6rem;
     }
 
     .section-title {
       text-align: center;
-      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
       margin-bottom: 0.75rem;
     }
 
@@ -364,196 +379,421 @@
       text-align: center;
       color: var(--muted);
       font-size: 1rem;
-      line-height: 1.6;
-      max-width: 540px;
-      margin: 0 auto 3rem;
-    }
-
-    /* Steps */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .step {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .step:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
-    }
-
-    .step-num {
-      width: 36px;
-      height: 36px;
-      background: var(--accent-soft);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .step h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-      letter-spacing: -0.01em;
-    }
-
-    .step p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    /* ── Features grid ── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .feat-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      transition: transform 0.2s;
-    }
-
-    .feat-card:hover { transform: translateY(-3px); }
-
-    .feat-icon {
-      font-size: 22px;
-      line-height: 1;
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .feat-card h3 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-
-    .feat-card p {
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.55;
-    }
-
-    /* ── Privacy banner ── */
-    .privacy-section {
-      padding: 0 1.5rem 4.5rem;
-    }
-
-    .privacy-box {
-      max-width: 1000px;
+      line-height: 1.65;
+      max-width: 520px;
       margin: 0 auto;
-      background: linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 100%);
-      border-radius: 24px;
-      padding: 3rem 2.5rem;
+    }
+
+    /* ─── Paging feature section ─── */
+    .paging-section {
+      padding: 5rem 1.5rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .paging-inner {
+      max-width: 1060px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 2.5rem;
+      gap: 5rem;
       flex-wrap: wrap;
     }
 
-    .privacy-icon-wrap {
-      width: 72px;
-      height: 72px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 20px;
+    .paging-copy {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .paging-copy .eyebrow { text-align: left; }
+    .paging-copy .section-title { text-align: left; }
+    .paging-copy .section-sub { text-align: left; margin: 0; }
+
+    .paging-copy .section-title { margin-bottom: 0.75rem; }
+    .paging-copy .section-sub { margin-bottom: 1.75rem; }
+
+    .paging-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .paging-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .bullet-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .bullet-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--blue);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .paging-bullet h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .paging-bullet p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* animated paging demo */
+    .paging-demo {
+      flex-shrink: 0;
+      width: 280px;
+    }
+
+    .demo-widget {
+      background: #ebebf0;
+      border-radius: 22px;
+      padding: 1.1rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      position: relative;
+    }
+
+    .demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    .demo-list-name {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #48484a;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .demo-arrows {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .demo-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .demo-arrow.up {
+      border: 2px solid #1c1c1e;
+      background: transparent;
+      color: #1c1c1e;
+    }
+
+    .demo-arrow.down {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(10,132,255,0.5);
+    }
+
+    .demo-arrow svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .demo-rows { display: flex; flex-direction: column; }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+
+    .demo-row:last-child { border-bottom: none; }
+
+    .demo-circle {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.8px solid #48484a;
+      flex-shrink: 0;
+    }
+
+    .demo-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #1c1c1e;
+    }
+
+    .demo-page {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.58rem;
+      color: #98989d;
+      font-weight: 500;
+    }
+
+    .demo-page strong { color: var(--blue); }
+
+    /* ─── Items per page section ─── */
+    .ipp-section {
+      padding: 5rem 1.5rem;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .ipp-inner {
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+      flex-wrap: wrap;
+    }
+
+    .ipp-copy { flex: 1; min-width: 260px; }
+    .ipp-copy .eyebrow { text-align: left; }
+    .ipp-copy .section-title { text-align: left; }
+    .ipp-copy .section-sub { text-align: left; margin: 0 0 1.75rem; }
+
+    /* size comparison cards */
+    .ipp-visual {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 270px;
+    }
+
+    .size-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+    }
+
+    .size-card-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .size-card-label span {
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.65rem;
+    }
+
+    .size-rows { display: flex; flex-direction: column; gap: 5px; }
+
+    .size-row {
+      height: 10px;
+      background: var(--surface2);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .size-row-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 5px;
+      opacity: 0.7;
+    }
+
+    .ipp-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .ipp-callout .ci { font-size: 18px; flex-shrink: 0; }
+
+    /* ─── Other features ─── */
+    .other-features-section {
+      padding: 0 1.5rem 5rem;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .other-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.4rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .other-card:hover { border-color: var(--blue); }
+
+    .other-icon {
+      font-size: 20px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .other-card h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .other-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ─── Privacy ─── */
+    .privacy-section {
+      padding: 0 1.5rem 5rem;
+    }
+
+    .privacy-box {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .privacy-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--surface2);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
       flex-shrink: 0;
     }
 
     .privacy-copy { flex: 1; min-width: 220px; }
 
     .privacy-copy h2 {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      color: #fff;
-      margin-bottom: 0.5rem;
       letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
     }
 
     .privacy-copy p {
-      color: rgba(255,255,255,0.6);
-      font-size: 0.95rem;
+      color: var(--muted);
+      font-size: 0.9rem;
       line-height: 1.6;
     }
 
-    .privacy-pills {
+    .pills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 1rem;
+      margin-top: 0.85rem;
     }
 
     .pill {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.8);
-      font-size: 0.78rem;
+      background: rgba(48,209,88,0.15);
+      border: 1px solid rgba(48,209,88,0.3);
+      color: #30d158;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.3rem 0.75rem;
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
     }
 
-    .pill.green { background: rgba(76,175,80,0.2); border-color: rgba(76,175,80,0.3); color: #81c784; }
+    .privacy-link {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: none;
+      white-space: nowrap;
+      align-self: flex-end;
+      transition: color 0.2s;
+    }
 
-    /* ── Download CTA ── */
+    .privacy-link:hover { color: var(--text); }
+
+    /* ─── Download ─── */
     .download-section {
-      padding: 0 1.5rem 5rem;
+      padding: 0 1.5rem 6rem;
       text-align: center;
     }
 
     .download-box {
-      max-width: 600px;
+      max-width: 540px;
       margin: 0 auto;
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 3rem 2rem;
-      box-shadow: var(--shadow);
     }
 
-    .download-box .app-logo {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(145deg, #FF8C42, #FF5722);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
+    .download-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
       margin: 0 auto 1.25rem;
-      box-shadow: 0 4px 20px rgba(255,87,34,0.35);
+      display: block;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.4);
     }
 
     .download-box h2 {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 0.5rem;
     }
 
@@ -561,28 +801,28 @@
       color: var(--muted);
       font-size: 0.95rem;
       margin-bottom: 1.75rem;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .appstore-badge {
+    .btn-dl {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      background: var(--text);
-      color: var(--white);
+      gap: 0.65rem;
+      background: var(--blue);
+      color: #fff;
       text-decoration: none;
-      padding: 0.8rem 1.75rem;
+      padding: 0.9rem 2rem;
       border-radius: 16px;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       transition: all 0.2s;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 20px rgba(10,132,255,0.45);
     }
 
-    .appstore-badge:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .btn-dl:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(10,132,255,0.55); }
 
-    .appstore-badge svg { width: 22px; height: 22px; fill: currentColor; }
+    .btn-dl svg { width: 22px; height: 22px; fill: currentColor; }
 
     .download-note {
       margin-top: 1rem;
@@ -590,7 +830,7 @@
       color: var(--muted);
     }
 
-    /* ── Footer ── */
+    /* ─── Footer ─── */
     footer {
       border-top: 1px solid var(--border);
       padding: 1.5rem 2rem;
@@ -603,226 +843,339 @@
       font-size: 0.82rem;
     }
 
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
     footer a:hover { color: var(--text); }
-
     .footer-links { display: flex; gap: 1.5rem; }
 
-    /* ── Responsive ── */
-    @media (max-width: 700px) {
+    /* ─── Responsive ─── */
+    @media (max-width: 760px) {
       nav { padding: 0.9rem 1rem; }
       .nav-links { display: none; }
-      .hero { padding: 3rem 1.25rem; gap: 3rem; justify-content: center; }
+      .hero { padding: 3.5rem 1.25rem; gap: 3rem; }
       .hero-copy { text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
       .hero-actions { justify-content: center; }
-      .homescreen { width: 240px; }
+      .paging-inner, .ipp-inner { flex-direction: column; align-items: center; }
+      .paging-copy .eyebrow, .paging-copy .section-title, .paging-copy .section-sub,
+      .ipp-copy .eyebrow, .ipp-copy .section-title, .ipp-copy .section-sub { text-align: center; }
+      .paging-bullets { align-items: center; }
+      .paging-bullet { text-align: left; }
       .privacy-box { flex-direction: column; text-align: center; }
-      .privacy-pills { justify-content: center; }
+      .pills { justify-content: center; }
+      .privacy-link { align-self: center; }
       footer { flex-direction: column; align-items: center; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Nav -->
-  <nav>
-    <a href="#" class="logo">
-      <div class="logo-icon">🔔</div>
-      Reminders Pager
-    </a>
-    <ul class="nav-links">
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#privacy">Privacy</a></li>
-    </ul>
-    <a href="#download" class="appstore-btn">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Download free
-    </a>
-  </nav>
+<!-- ─── Nav ─── -->
+<nav>
+  <a href="#" class="logo">
+    <img src="RemindersPagerAppIcon.png" alt="Reminders Pager icon" />
+    Reminders Pager
+  </a>
+  <ul class="nav-links">
+    <li><a href="#paging">Paging</a></li>
+    <li><a href="#items-per-page">Items per page</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+  </ul>
+  <a href="#download" class="nav-cta">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Download free
+  </a>
+</nav>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="platform-badge">📱 Free · iOS &amp; iPadOS</div>
-      <h1>Your Reminders,<br /><em>right on your<br />Home Screen.</em></h1>
-      <p class="hero-desc">Reminders Pager is a lightweight iOS widget that lets you page through your Apple Reminders list without ever opening the app. Glance, scroll, check off — right from your Home Screen.</p>
-      <div class="hero-actions">
-        <a href="#download" class="btn-appstore">
-          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          Download on the App Store
-        </a>
-        <span class="free-tag">Free · No sign-up</span>
-      </div>
-    </div>
-
-    <!-- Widget mockup -->
-    <div class="hero-visual">
-      <div class="homescreen">
-        <div class="hs-time">9:41 AM</div>
-
-        <!-- Medium widget -->
-        <div class="widget">
-          <div class="widget-header">
-            <div class="widget-title">
-              <div class="widget-title-dot"></div>
-              Grocery List
-            </div>
-            <div class="widget-nav">
-              <button>▲</button>
-              <button>▼</button>
-            </div>
-          </div>
-          <div class="reminder-row">
-            <div class="rem-circle done">✓</div>
-            <span class="rem-text done">Oat milk</span>
-          </div>
-          <div class="reminder-row">
-            <div class="rem-circle"></div>
-            <span class="rem-text">Sourdough bread</span>
-          </div>
-          <div class="reminder-row">
-            <div class="rem-circle"></div>
-            <span class="rem-text">Greek yogurt</span>
-          </div>
-          <div class="reminder-row">
-            <div class="rem-circle"></div>
-            <span class="rem-text">Cherry tomatoes</span>
-          </div>
-          <div class="widget-page">Page 1 of 2 · 7 items</div>
-        </div>
-
-        <!-- App icon row -->
-        <div class="hs-icons">
-          <div class="app-icon" style="background:linear-gradient(145deg,#ff9f43,#ee5a24)">📷</div>
-          <div class="app-icon" style="background:linear-gradient(145deg,#26de81,#20bf6b)">💬</div>
-          <div class="app-icon" style="background:linear-gradient(145deg,#45aaf2,#2d98da)">🎵</div>
-          <div class="app-icon" style="background:linear-gradient(145deg,#a55eea,#8854d0)">📅</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section" id="how">
-    <p class="eyebrow">How it works</p>
-    <h2 class="section-title">Set up in seconds</h2>
-    <p class="section-sub">No account, no sync, no fuss. Reminders Pager works entirely with the Reminders app you already have.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>Add the widget</h3>
-        <p>Long-press your Home Screen, tap +, and add a Reminders Pager widget in medium or large size.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>Choose your list</h3>
-        <p>Long-press the widget to open its configuration. Pick any of your existing Apple Reminders lists.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Page through tasks</h3>
-        <p>Tap the up/down arrows to scroll through pages. Tap any reminder's circle to mark it complete.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="section" id="features" style="padding-top:0">
-    <p class="eyebrow">Features</p>
-    <h2 class="section-title">Everything you need, nothing you don't</h2>
-    <p class="section-sub">Built to be minimal and focused — it shows your reminders, and gets out of the way.</p>
-    <div class="features-grid">
-      <div class="feat-card">
-        <div class="feat-icon">⬆️</div>
-        <div>
-          <h3>Page up &amp; down</h3>
-          <p>Browse your full list page by page with simple arrow buttons, right from the widget.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">✅</div>
-        <div>
-          <h3>Tap to complete</h3>
-          <p>Mark any reminder done with a single tap on its circle — no need to open the Reminders app.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">📋</div>
-        <div>
-          <h3>Choose your list</h3>
-          <p>Display any list from Apple Reminders. Each widget instance can show a different one.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">📐</div>
-        <div>
-          <h3>Medium &amp; large sizes</h3>
-          <p>Choose medium (4–6 items/page) or large (10–14 items/page) to fit your Home Screen layout.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">🪟</div>
-        <div>
-          <h3>Multiple instances</h3>
-          <p>Add as many widgets as you like, each configured to show a separate Reminders list.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">➕</div>
-        <div>
-          <h3>Quick-add shortcut</h3>
-          <p>Optionally show a + button that jumps straight to Apple Reminders to add a new task.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Privacy -->
-  <section class="privacy-section" id="privacy">
-    <div class="privacy-box">
-      <div class="privacy-icon-wrap">🔒</div>
-      <div class="privacy-copy">
-        <h2>Your data never leaves your device.</h2>
-        <p>Reminders Pager reads your Reminders only to display them in the widget. There are no servers, no analytics, no tracking — nothing is ever collected or sent anywhere.</p>
-        <div class="privacy-pills">
-          <span class="pill green">✓ No analytics</span>
-          <span class="pill green">✓ No tracking</span>
-          <span class="pill green">✓ No network requests</span>
-          <span class="pill green">✓ 100% on-device</span>
-        </div>
-      </div>
-      <a href="#" style="color:rgba(255,255,255,0.45);font-size:.82rem;text-decoration:none;white-space:nowrap;align-self:flex-end">Privacy Policy →</a>
-    </div>
-  </section>
-
-  <!-- Download CTA -->
-  <section class="download-section" id="download">
-    <div class="download-box">
-      <div class="app-logo">🔔</div>
-      <h2>Reminders Pager</h2>
-      <p>Free for iPhone &amp; iPad. Your reminders are already there — now see them without unlocking anything.</p>
-      <a href="#" class="appstore-badge">
+<!-- ─── Hero ─── -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="platform-badge">📱 Free · iOS &amp; iPadOS</div>
+    <h1>Page through<br />your Reminders,<br /><span class="accent">right from your<br />Home Screen.</span></h1>
+    <p class="hero-desc">Reminders Pager puts a scrollable, pageable view of your Apple Reminders list directly on your Home Screen. No need to open any app — just glance and page.</p>
+    <div class="hero-actions">
+      <a href="#download" class="btn-appstore">
         <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         Download on the App Store
       </a>
-      <p class="download-note">Free · iOS 16+ · iPhone &amp; iPad</p>
+      <span class="free-tag">Free · No sign-up needed</span>
     </div>
-  </section>
+  </div>
 
-  <!-- Footer -->
-  <footer>
-    <span>&copy; 2026 Reminders Pager. All rights reserved.</span>
-    <div class="footer-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">App Store</a>
+  <!-- Widget mockup -->
+  <div class="hero-visual">
+    <div class="homescreen">
+      <div class="hs-time">9:41 AM</div>
+
+      <div class="widget-card">
+        <div class="wc-header">
+          <div class="wc-list-name">Grocery List</div>
+          <div class="wc-arrows">
+            <div class="arrow-btn up">
+              <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </div>
+            <div class="arrow-btn down">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="wc-rows">
+          <div class="wc-row">
+            <div class="wc-circle done">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="wc-label done">Oat milk</span>
+          </div>
+          <div class="wc-row">
+            <div class="wc-circle"></div>
+            <span class="wc-label">Sourdough bread</span>
+          </div>
+          <div class="wc-row">
+            <div class="wc-circle"></div>
+            <span class="wc-label">Greek yogurt</span>
+          </div>
+          <div class="wc-row">
+            <div class="wc-circle"></div>
+            <span class="wc-label">Cherry tomatoes</span>
+          </div>
+          <div class="wc-row">
+            <div class="wc-circle"></div>
+            <span class="wc-label">Sparkling water</span>
+          </div>
+        </div>
+        <div class="wc-page-indicator">Page 1 of 2 · 9 reminders</div>
+      </div>
+
+      <div class="hs-icons">
+        <div class="app-icon">📷</div>
+        <div class="app-icon">💬</div>
+        <div class="app-icon">🎵</div>
+        <div class="app-icon">📅</div>
+      </div>
     </div>
-  </footer>
+  </div>
+</section>
+
+<!-- ─── Paging feature (main) ─── -->
+<section class="paging-section" id="paging">
+  <div class="paging-inner">
+    <div class="paging-copy">
+      <p class="eyebrow">The core feature</p>
+      <h2 class="section-title">Scroll your entire<br />list with two taps.</h2>
+      <p class="section-sub">Apple's built-in Reminders widget shows you a fixed snapshot. Reminders Pager adds up/down arrows — so you can page through every single task without unlocking your phone or opening any app.</p>
+      <div class="paging-bullets">
+        <div class="paging-bullet">
+          <div class="bullet-icon">
+            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/><polyline points="18 21 12 15 6 21"/></svg>
+          </div>
+          <div>
+            <h4>Page up &amp; down freely</h4>
+            <p>Tap the arrow buttons to move between pages. The whole list is always one tap away.</p>
+          </div>
+        </div>
+        <div class="paging-bullet">
+          <div class="bullet-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>No app, no unlock needed</h4>
+            <p>Everything happens directly on your Home Screen. Your list is always a glance away.</p>
+          </div>
+        </div>
+        <div class="paging-bullet">
+          <div class="bullet-icon">
+            <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <h4>Mark complete right from the widget</h4>
+            <p>Tap any reminder's circle to check it off instantly — it syncs back to Apple Reminders automatically.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- paging demo widget -->
+    <div class="paging-demo">
+      <div class="demo-widget">
+        <div class="demo-header">
+          <div class="demo-list-name">Work Tasks</div>
+          <div class="demo-arrows">
+            <div class="demo-arrow up">
+              <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </div>
+            <div class="demo-arrow down">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="demo-rows">
+          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Review PR #142</span></div>
+          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Update design doc</span></div>
+          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Reply to Sarah</span></div>
+          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Book team lunch</span></div>
+          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Push staging build</span></div>
+        </div>
+        <div class="demo-page">Page <strong>2</strong> of 4 · 18 tasks total</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Items per page (second hero feature) ─── -->
+<section class="ipp-section" id="items-per-page">
+  <div class="ipp-inner">
+    <!-- visual side first on wide screens -->
+    <div class="ipp-visual">
+      <div class="size-card">
+        <div class="size-card-label">
+          Medium widget
+          <span>4–6 items / page</span>
+        </div>
+        <div class="size-rows">
+          <div class="size-row"><div class="size-row-fill" style="width:80%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:65%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:90%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:55%"></div></div>
+          <div class="size-row" style="opacity:0.35"><div class="size-row-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+      <div class="size-card">
+        <div class="size-card-label">
+          Large widget
+          <span>10–14 items / page</span>
+        </div>
+        <div class="size-rows">
+          <div class="size-row"><div class="size-row-fill" style="width:80%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:65%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:90%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:55%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:70%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:40%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:85%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:60%"></div></div>
+          <div class="size-row"><div class="size-row-fill" style="width:75%"></div></div>
+          <div class="size-row" style="opacity:0.35"><div class="size-row-fill" style="width:50%"></div></div>
+          <div class="size-row" style="opacity:0.2"><div class="size-row-fill" style="width:80%"></div></div>
+        </div>
+      </div>
+      <div class="ipp-callout">
+        <span class="ci">💡</span>
+        <span>Long-press the widget and tap <strong>Edit Widget</strong> to configure items per page — no app needed.</span>
+      </div>
+    </div>
+
+    <div class="ipp-copy">
+      <p class="eyebrow">You're in control</p>
+      <h2 class="section-title">See as many — or as few — items as you want.</h2>
+      <p class="section-sub">Apple's widget gives you no choice. Reminders Pager lets you dial in exactly how many tasks appear per page, so the widget fits your screen and your workflow perfectly.</p>
+      <div class="paging-bullets">
+        <div class="paging-bullet">
+          <div class="bullet-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+          </div>
+          <div>
+            <h4>Medium widget: 4–6 items</h4>
+            <p>Keep it compact. A focused 4-item view or pack in up to 6 — your call.</p>
+          </div>
+        </div>
+        <div class="paging-bullet">
+          <div class="bullet-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="13" x2="21" y2="13"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </div>
+          <div>
+            <h4>Large widget: 10–14 items</h4>
+            <p>Power users rejoice. See an entire page of tasks at once with the large size.</p>
+          </div>
+        </div>
+        <div class="paging-bullet">
+          <div class="bullet-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div>
+            <h4>Change anytime</h4>
+            <p>Long-press the widget to reconfigure. The whole setup lives in the widget itself — no separate settings app.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Other features ─── -->
+<section class="other-features-section">
+  <p class="eyebrow" style="margin-bottom:0.6rem">More features</p>
+  <h2 class="section-title" style="margin-bottom:2.5rem">Everything else you get</h2>
+  <div class="other-grid">
+    <div class="other-card">
+      <div class="other-icon">📋</div>
+      <div>
+        <h3>Choose any Reminders list</h3>
+        <p>Display any list from Apple Reminders. Configure each widget independently.</p>
+      </div>
+    </div>
+    <div class="other-card">
+      <div class="other-icon">🪟</div>
+      <div>
+        <h3>Multiple widget instances</h3>
+        <p>Add as many widgets as you like, each showing a different list.</p>
+      </div>
+    </div>
+    <div class="other-card">
+      <div class="other-icon">➕</div>
+      <div>
+        <h3>Optional quick-add button</h3>
+        <p>Enable a + button to jump straight to Apple Reminders and add a new task fast.</p>
+      </div>
+    </div>
+    <div class="other-card">
+      <div class="other-icon">📐</div>
+      <div>
+        <h3>Medium &amp; large sizes</h3>
+        <p>Pick whichever widget size fits your Home Screen layout best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Privacy ─── -->
+<section class="privacy-section" id="privacy">
+  <div class="privacy-box">
+    <div class="privacy-icon">🔒</div>
+    <div class="privacy-copy">
+      <h2>Your data never leaves your device.</h2>
+      <p>Reminders Pager only reads your Reminders to show them in the widget. There are no servers, no analytics, no tracking, and no network requests of any kind.</p>
+      <div class="pills">
+        <span class="pill">✓ No analytics</span>
+        <span class="pill">✓ No tracking</span>
+        <span class="pill">✓ No network requests</span>
+        <span class="pill">✓ 100% on-device</span>
+      </div>
+    </div>
+    <a href="#" class="privacy-link">Privacy Policy →</a>
+  </div>
+</section>
+
+<!-- ─── Download ─── -->
+<section class="download-section" id="download">
+  <div class="download-box">
+    <img src="RemindersPagerAppIcon.png" alt="Reminders Pager" class="download-icon" />
+    <h2>Reminders Pager</h2>
+    <p>Free for iPhone &amp; iPad. Your entire Reminders list, always one glance away.</p>
+    <a href="#" class="btn-dl">
+      <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on the App Store
+    </a>
+    <p class="download-note">Free · iOS 16+ · iPhone &amp; iPad</p>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <span>&copy; 2026 Reminders Pager. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">App Store</a>
+  </div>
+</footer>
 
 </body>
 </html>
