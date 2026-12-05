@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reminders Pager — Browse your Apple Reminders from your Home Screen</title>
-  <meta name="description" content="Reminders Pager is a free iOS widget that lets you page through your entire Apple Reminders list directly on your Home Screen." />
+  <meta name="description" content="Reminders Pager is a Home Screen widget for iPhone and iPad. Browse, sort, and check off Apple Reminders without opening the app." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -867,11 +867,11 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
 <!-- ─── Nav ─── -->
 <nav>
-  <a href="#" class="logo">
+  <a href="#top" class="logo">
     <img src="RemindersPagerAppIcon.png" alt="Reminders Pager icon" />
     Reminders Pager
   </a>
@@ -882,22 +882,22 @@
   </ul>
   <a href="#download" class="nav-cta">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-    Download free
+    Availability
   </a>
 </nav>
 
 <!-- ─── Hero ─── -->
 <section class="hero">
   <div class="hero-copy">
-    <div class="platform-badge">📱 Free · iOS &amp; iPadOS</div>
+    <div class="platform-badge">📱 For iPhone &amp; iPad</div>
     <h1>Page through<br />your Reminders,<br /><span class="accent">right from your<br />Home Screen.</span></h1>
-    <p class="hero-desc">Reminders Pager puts a scrollable, pageable view of your Apple Reminders list directly on your Home Screen. No need to open any app — just glance and page.</p>
+    <p class="hero-desc">Page through your Apple Reminders and check off tasks right from your Home Screen.</p>
     <div class="hero-actions">
       <a href="#download" class="btn-appstore">
         <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        Download on the App Store
+        Check availability
       </a>
-      <span class="free-tag">Free · No sign-up needed</span>
+      <span class="free-tag">No sign-up needed</span>
     </div>
   </div>
 
@@ -960,8 +960,8 @@
   <div class="paging-inner">
     <div class="paging-copy">
       <p class="eyebrow">The core feature</p>
-      <h2 class="section-title">Scroll your entire<br />list with two taps.</h2>
-      <p class="section-sub">Apple's built-in Reminders widget shows you a fixed snapshot. Reminders Pager adds up/down arrows — so you can page through every single task without unlocking your phone or opening any app.</p>
+      <h2 class="section-title">Browse your reminders<br />one page at a time.</h2>
+      <p class="section-sub">Tap the arrows to browse up to 100 incomplete reminders from your selected list, right from your Home Screen.</p>
       <div class="paging-bullets">
         <div class="paging-bullet">
           <div class="bullet-icon">
@@ -969,7 +969,7 @@
           </div>
           <div>
             <h4>Page up &amp; down freely</h4>
-            <p>Tap the arrow buttons to move between pages. The whole list is always one tap away.</p>
+            <p>Use the widget’s arrow buttons to move between pages.</p>
           </div>
         </div>
         <div class="paging-bullet">
@@ -977,8 +977,8 @@
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <div>
-            <h4>No app, no unlock needed</h4>
-            <p>Everything happens directly on your Home Screen. Your list is always a glance away.</p>
+            <h4>No need to open Reminders</h4>
+            <p>See what’s next without leaving your Home Screen.</p>
           </div>
         </div>
         <div class="paging-bullet">
@@ -987,7 +987,7 @@
           </div>
           <div>
             <h4>Mark complete right from the widget</h4>
-            <p>Tap any reminder's circle to check it off instantly — it syncs back to Apple Reminders automatically.</p>
+            <p>Tap the circle next to a reminder to mark it complete in Apple Reminders. You can undo it briefly from the widget.</p>
           </div>
         </div>
       </div>
@@ -1133,6 +1133,20 @@
         <p>Pick whichever widget size fits your Home Screen layout best.</p>
       </div>
     </div>
+    <div class="other-card">
+      <div class="other-icon">↕️</div>
+      <div>
+        <h3>Sort reminders your way</h3>
+        <p>Sort by due date, priority, title, or creation date. Each widget can use a different order.</p>
+      </div>
+    </div>
+    <div class="other-card">
+      <div class="other-icon">📅</div>
+      <div>
+        <h3>Due dates &amp; priorities at a glance</h3>
+        <p>Show due dates when you want them and spot priority reminders by their exclamation marks.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1141,16 +1155,9 @@
   <div class="privacy-box">
     <div class="privacy-icon">🔒</div>
     <div class="privacy-copy">
-      <h2>Your data never leaves your device.</h2>
-      <p>Reminders Pager only reads your Reminders to show them in the widget. There are no servers, no analytics, no tracking, and no network requests of any kind.</p>
-      <div class="pills">
-        <span class="pill">✓ No analytics</span>
-        <span class="pill">✓ No tracking</span>
-        <span class="pill">✓ No network requests</span>
-        <span class="pill">✓ 100% on-device</span>
-      </div>
+      <h2>How Reminders Pager uses your reminders</h2>
+      <p>With your permission, Reminders Pager reads your Apple Reminders to display them in the widget. When you check off a task, it updates that reminder in Apple Reminders. You can revoke access in your device’s Settings.</p>
     </div>
-    <a href="#" class="privacy-link">Privacy Policy →</a>
   </div>
 </section>
 
@@ -1159,12 +1166,8 @@
   <div class="download-box">
     <img src="RemindersPagerAppIcon.png" alt="Reminders Pager" class="download-icon" />
     <h2>Reminders Pager</h2>
-    <p>Free for iPhone &amp; iPad. Your entire Reminders list, always one glance away.</p>
-    <a href="#" class="btn-dl">
-      <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Download on the App Store
-    </a>
-    <p class="download-note">Free · iOS 16+ · iPhone &amp; iPad</p>
+    <p>A Home Screen widget for Apple Reminders on iPhone and iPad.</p>
+    <p class="download-note">The App Store link isn’t listed here yet.</p>
   </div>
 </section>
 
@@ -1172,8 +1175,8 @@
 <footer>
   <span>&copy; 2026 Reminders Pager. All rights reserved.</span>
   <div class="footer-links">
-    <a href="#">Privacy Policy</a>
-    <a href="#">App Store</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#download">Availability</a>
   </div>
 </footer>
 
