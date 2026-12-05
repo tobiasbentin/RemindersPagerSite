@@ -1,1184 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reminders Pager — Browse your Apple Reminders from your Home Screen</title>
-  <meta name="description" content="Reminders Pager is a Home Screen widget for iPhone and iPad. Browse, sort, and check off Apple Reminders without opening the app." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Page through Apple Reminders and check them off from your Home Screen. Try the Reminders Pager widget demo.">
+  <meta name="theme-color" content="#f8f9fc">
+  <link rel="icon" href="RemindersPagerAppIcon.png" type="image/png">
+  <title>Reminders Pager — A widget for Apple Reminders</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg:       #1c1c1e;
-      --surface:  #2c2c2e;
-      --surface2: #3a3a3c;
-      --border:   #48484a;
-      --blue:     #0A84FF;
-      --blue-dim: rgba(10,132,255,0.18);
-      --blue-border: rgba(10,132,255,0.35);
-      --text:     #f5f5f7;
-      --muted:    #98989d;
-      --card-bg:  #ebebf0;
-      --card-text:#1c1c1e;
-      --radius:   18px;
+      color-scheme: light;
+      --canvas: #f8f9fc;
+      --ink: #171922;
+      --muted: #545d6f;
+      --blue: #005ac1;
+      --line: #e1e5ee;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ─── Nav ─── */
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 2rem;
-      background: rgba(28,28,30,0.88);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .logo img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.5rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    /* ─── Hero ─── */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button { font: inherit; color: inherit; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid #0064da; outline-offset: 3px; }
+    .wrap { max-width: 1080px; margin-inline: auto; padding-inline: clamp(18px, 5vw, 52px); }
+    .header { display: flex; align-items: center; gap: 12px; padding-block: 25px; font-size: .94rem; font-weight: 650; }
+    .header img { width: 35px; height: 35px; border-radius: 9px; }
     .hero {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5rem;
-      padding: 5rem 2rem 5rem;
-      max-width: 1120px;
-      margin: 0 auto;
-      flex-wrap: wrap;
-    }
-
-    .hero-copy {
-      flex: 1;
-      min-width: 280px;
-      max-width: 500px;
-    }
-
-    .platform-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--blue-dim);
-      border: 1px solid var(--blue-border);
-      color: var(--blue);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 1.4rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      margin-bottom: 1.1rem;
-    }
-
-    .hero h1 .accent { color: var(--blue); }
-
-    .hero-desc {
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin-bottom: 2rem;
-      max-width: 420px;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-appstore {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.8rem 1.6rem;
-      border-radius: 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: all 0.2s;
-      box-shadow: 0 4px 20px rgba(10,132,255,0.4);
-    }
-
-    .btn-appstore:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(10,132,255,0.5); }
-
-    .btn-appstore svg { width: 20px; height: 20px; fill: currentColor; }
-
-    .free-tag {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* ─── Widget Mockup ─── */
-    .hero-visual {
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .homescreen {
-      background: linear-gradient(160deg, #2a2a2e 0%, #1a1a1e 100%);
-      border-radius: 40px;
-      padding: 1.5rem 1.2rem 1.5rem;
-      width: 296px;
-      box-shadow:
-        0 30px 80px rgba(0,0,0,0.55),
-        0 0 0 1px rgba(255,255,255,0.07),
-        inset 0 1px 0 rgba(255,255,255,0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .hs-time {
-      text-align: center;
-      color: rgba(255,255,255,0.55);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-    }
-
-    /* the widget card - matches icon's light card on dark bg */
-    .widget-card {
-      background: #ebebf0;
-      border-radius: 22px;
-      padding: 1rem 1rem 0.75rem;
-      width: 100%;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    }
-
-    .wc-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.7rem;
-    }
-
-    .wc-list-name {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #48484a;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* paging arrows — styled exactly like the icon */
-    .wc-arrows {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .arrow-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: default;
-    }
-
-    .arrow-btn.up {
-      border: 2px solid #1c1c1e;
-      background: transparent;
-      color: #1c1c1e;
-    }
-
-    .arrow-btn.down {
-      background: var(--blue);
-      border: none;
-      color: #fff;
-    }
-
-    .arrow-btn svg {
-      width: 14px;
-      height: 14px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .wc-rows { display: flex; flex-direction: column; }
-
-    .wc-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.32rem 0;
-      border-bottom: 1px solid rgba(0,0,0,0.07);
-    }
-
-    .wc-row:last-child { border-bottom: none; }
-
-    .wc-circle {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1.8px solid #48484a;
-      flex-shrink: 0;
-    }
-
-    .wc-circle.done {
-      background: var(--blue);
-      border-color: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .wc-circle.done svg {
-      width: 9px;
-      height: 9px;
-      stroke: #fff;
-      fill: none;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .wc-label {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #1c1c1e;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wc-label.done { text-decoration: line-through; color: #98989d; }
-
-    .wc-page-indicator {
-      text-align: center;
-      font-size: 0.56rem;
-      color: #98989d;
-      margin-top: 0.45rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-    }
-
-    /* app icon row */
-    .hs-icons {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      padding: 0 0.1rem;
-    }
-
-    .app-icon {
-      aspect-ratio: 1;
-      border-radius: 14px;
-      display: flex;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
       align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      background: var(--surface2);
+      gap: clamp(26px, 6vw, 76px);
+      padding-block: clamp(34px, 8vw, 92px);
     }
-
-    /* ─── Section shared ─── */
-    .section {
-      padding: 5rem 1.5rem;
-      max-width: 1060px;
-      margin: 0 auto;
+    .eyebrow { margin: 0 0 13px; font-size: .76rem; font-weight: 700; color: var(--blue); letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 5.2vw, 4.6rem); font-weight: 730; letter-spacing: -.062em; line-height: 1.01; max-width: 12ch; }
+    .intro { max-width: 31rem; margin: 21px 0 0; color: var(--muted); font-size: clamp(1rem, 1.65vw, 1.18rem); }
+    .demo { margin: 0; min-width: 0; width: 100%; max-width: 490px; justify-self: center; }
+    .demo-surface {
+      padding: clamp(12px, 3.2vw, 28px);
+      border: 1px solid #dee5f3;
+      border-radius: 32px;
+      background: radial-gradient(ellipse at 18% 0%, #fff 0%, transparent 58%), linear-gradient(145deg, #edf2fb, #dce7fa);
     }
-
-    .eyebrow {
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--blue);
-      margin-bottom: 0.6rem;
+    .widget {
+      position: relative; container-type: inline-size;
+      aspect-ratio: 338 / 158;
+      border-radius: clamp(21px, 6.5%, 32px);
+      background: #fff;
+      color: #141414;
+      box-shadow: 0 1px 2px #283b6620, 0 12px 32px #283b661e;
     }
-
-    .section-title {
-      text-align: center;
-      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin-bottom: 0.75rem;
+    /* Full-color medium WidgetKit view: native row proportions and a trailing 32pt control rail. */
+    .widget-layout {
+      position: absolute; inset: 4.73cqw 2.37cqw 4.73cqw 4.73cqw;
+      display: grid; grid-template-columns: minmax(0, 1fr) 9.47cqw; gap: 2.37cqw;
     }
-
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.65;
-      max-width: 520px;
-      margin: 0 auto;
+    .reminders {
+      display: grid; grid-template-rows: repeat(5, minmax(0, 1fr));
+      padding: 0; margin: 0; list-style: none; min-width: 0;
     }
-
-    /* ─── Paging feature section ─── */
-    .paging-section {
-      padding: 5rem 1.5rem;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    .row { min-width: 0; }
+    .reminder {
+      width: 100%; height: 100%; display: flex; align-items: center; text-align: left;
+      gap: 1.78cqw; padding: 0; border: 0; background: transparent;
+      color: #151515; font-size: 4.44cqw; cursor: pointer;
     }
-
-    .paging-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 5rem;
-      flex-wrap: wrap;
+    .circle { flex: 0 0 4.73cqw; width: 4.73cqw; height: 4.73cqw; border: max(1px, .39cqw) solid #777780; border-radius: 50%; }
+    .reminder[aria-pressed="true"] { color: #616169; }
+    .reminder[aria-pressed="true"] .circle { border-color: #007aff; background: radial-gradient(circle, #007aff 0 47%, transparent 50%); }
+    .reminder-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .priority { margin-inline-end: .89cqw; color: #006bd6; font-weight: 750; }
+    .due { margin-inline-start: auto; flex: none; padding-inline-start: 1.18cqw; color: #64646c; font-size: 3.55cqw; white-space: nowrap; }
+    .due.overdue { color: #c62828; }
+    .controls { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3.55cqw; }
+    .arrow, .page-number {
+      position: relative; display: grid; place-items: center; border: 0; padding: 0; cursor: pointer;
     }
-
-    .paging-copy {
-      flex: 1;
-      min-width: 260px;
+    .arrow { width: 9.47cqw; height: 9.47cqw; border-radius: 50%; background: #ededf0; }
+    .arrow::after, .page-number::after { content: ""; position: absolute; inset: -4px; }
+    .arrow svg { width: 4.14cqw; height: 4.14cqw; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow[aria-disabled="true"] { cursor: default; background: #f4f4f6; color: #a4a4ab; }
+    @media (hover: hover) { .arrow:not([aria-disabled="true"]):hover { background: #e0e0e5; } }
+    .page-number { background: none; color: #616169; line-height: 1; font: 500 2.96cqw/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .empty { grid-column: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 9px; color: #616169; font-size: 3.55cqw; }
+    .empty button { border: 0; border-radius: 999px; padding: 5px 12px; background: #eef5ff; color: var(--blue); cursor: pointer; }
+    [hidden] { display: none !important; }
+    .caption { margin-top: 11px; color: var(--muted); font-size: .82rem; text-align: center; }
+    .caption strong { color: var(--ink); }
+    .details { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-block: 24px 32px; }
+    .details h2 { margin: 0 0 5px; font-size: 1rem; }
+    .details p { margin: 0; max-width: 47ch; color: var(--muted); font-size: .92rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 17px 26px; color: var(--muted); font-size: .8rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 700px) {
+      .header { padding-block: 17px; }
+      .hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 23px; padding-block: 20px 30px; }
+      .intro { margin-top: 13px; }
     }
-
-    .paging-copy .eyebrow { text-align: left; }
-    .paging-copy .section-title { text-align: left; }
-    .paging-copy .section-sub { text-align: left; margin: 0; }
-
-    .paging-copy .section-title { margin-bottom: 0.75rem; }
-    .paging-copy .section-sub { margin-bottom: 1.75rem; }
-
-    .paging-bullets {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .paging-bullet {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .bullet-icon {
-      width: 32px;
-      height: 32px;
-      background: var(--blue-dim);
-      border: 1px solid var(--blue-border);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .bullet-icon svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--blue);
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .paging-bullet h4 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-
-    .paging-bullet p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* animated paging demo */
-    .paging-demo {
-      flex-shrink: 0;
-      width: 280px;
-    }
-
-    .demo-widget {
-      background: #ebebf0;
-      border-radius: 22px;
-      padding: 1.1rem;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-      position: relative;
-    }
-
-    .demo-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.6rem;
-    }
-
-    .demo-list-name {
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: #48484a;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .demo-arrows {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .demo-arrow {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .demo-arrow.up {
-      border: 2px solid #1c1c1e;
-      background: transparent;
-      color: #1c1c1e;
-    }
-
-    .demo-arrow.down {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 3px 12px rgba(10,132,255,0.5);
-    }
-
-    .demo-arrow svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .demo-rows { display: flex; flex-direction: column; }
-
-    .demo-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.3rem 0;
-      border-bottom: 1px solid rgba(0,0,0,0.07);
-    }
-
-    .demo-row:last-child { border-bottom: none; }
-
-    .demo-circle {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 1.8px solid #48484a;
-      flex-shrink: 0;
-    }
-
-    .demo-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: #1c1c1e;
-    }
-
-    .demo-page {
-      margin-top: 0.5rem;
-      text-align: center;
-      font-size: 0.58rem;
-      color: #98989d;
-      font-weight: 500;
-    }
-
-    .demo-page strong { color: var(--blue); }
-
-    /* ─── Items per page section ─── */
-    .ipp-section {
-      padding: 5rem 1.5rem;
-      max-width: 1060px;
-      margin: 0 auto;
-    }
-
-    .ipp-inner {
-      display: flex;
-      align-items: center;
-      gap: 5rem;
-      flex-wrap: wrap;
-    }
-
-    .ipp-copy { flex: 1; min-width: 260px; }
-    .ipp-copy .eyebrow { text-align: left; }
-    .ipp-copy .section-title { text-align: left; }
-    .ipp-copy .section-sub { text-align: left; margin: 0 0 1.75rem; }
-
-    /* size comparison cards */
-    .ipp-visual {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      width: 270px;
-    }
-
-    .size-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem 1.1rem;
-    }
-
-    .size-card-label {
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blue);
-      margin-bottom: 0.7rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .size-card-label span {
-      font-weight: 500;
-      color: var(--muted);
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: 0.65rem;
-    }
-
-    .size-rows { display: flex; flex-direction: column; gap: 5px; }
-
-    .size-row {
-      height: 10px;
-      background: var(--surface2);
-      border-radius: 5px;
-      overflow: hidden;
-    }
-
-    .size-row-fill {
-      height: 100%;
-      background: var(--blue);
-      border-radius: 5px;
-      opacity: 0.7;
-    }
-
-    .ipp-callout {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      background: var(--blue-dim);
-      border: 1px solid var(--blue-border);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-      font-size: 0.85rem;
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .ipp-callout .ci { font-size: 18px; flex-shrink: 0; }
-
-    /* ─── Other features ─── */
-    .other-features-section {
-      padding: 0 1.5rem 5rem;
-      max-width: 1060px;
-      margin: 0 auto;
-    }
-
-    .other-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-    }
-
-    .other-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.3rem 1.4rem;
-      display: flex;
-      gap: 0.85rem;
-      align-items: flex-start;
-      transition: border-color 0.2s;
-    }
-
-    .other-card:hover { border-color: var(--blue); }
-
-    .other-icon {
-      font-size: 20px;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .other-card h3 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-
-    .other-card p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* ─── Privacy ─── */
-    .privacy-section {
-      padding: 0 1.5rem 5rem;
-    }
-
-    .privacy-box {
-      max-width: 1060px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 2.5rem 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .privacy-icon {
-      width: 64px;
-      height: 64px;
-      background: var(--surface2);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      flex-shrink: 0;
-    }
-
-    .privacy-copy { flex: 1; min-width: 220px; }
-
-    .privacy-copy h2 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
-    }
-
-    .privacy-copy p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.85rem;
-    }
-
-    .pill {
-      background: rgba(48,209,88,0.15);
-      border: 1px solid rgba(48,209,88,0.3);
-      color: #30d158;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-    }
-
-    .privacy-link {
-      color: var(--muted);
-      font-size: 0.82rem;
-      text-decoration: none;
-      white-space: nowrap;
-      align-self: flex-end;
-      transition: color 0.2s;
-    }
-
-    .privacy-link:hover { color: var(--text); }
-
-    /* ─── Download ─── */
-    .download-section {
-      padding: 0 1.5rem 6rem;
-      text-align: center;
-    }
-
-    .download-box {
-      max-width: 540px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 3rem 2rem;
-    }
-
-    .download-icon {
-      width: 90px;
-      height: 90px;
-      border-radius: 22px;
-      margin: 0 auto 1.25rem;
-      display: block;
-      box-shadow: 0 6px 28px rgba(0,0,0,0.4);
-    }
-
-    .download-box h2 {
-      font-size: 1.7rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.5rem;
-    }
-
-    .download-box p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.75rem;
-      line-height: 1.55;
-    }
-
-    .btn-dl {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.9rem 2rem;
-      border-radius: 16px;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: all 0.2s;
-      box-shadow: 0 4px 20px rgba(10,132,255,0.45);
-    }
-
-    .btn-dl:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(10,132,255,0.55); }
-
-    .btn-dl svg { width: 22px; height: 22px; fill: currentColor; }
-
-    .download-note {
-      margin-top: 1rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* ─── Footer ─── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    footer a:hover { color: var(--text); }
-    .footer-links { display: flex; gap: 1.5rem; }
-
-    /* ─── Responsive ─── */
-    @media (max-width: 760px) {
-      nav { padding: 0.9rem 1rem; }
-      .nav-links { display: none; }
-      .hero { padding: 3.5rem 1.25rem; gap: 3rem; }
-      .hero-copy { text-align: center; }
-      .hero-desc { margin-left: auto; margin-right: auto; }
-      .hero-actions { justify-content: center; }
-      .paging-inner, .ipp-inner { flex-direction: column; align-items: center; }
-      .paging-copy .eyebrow, .paging-copy .section-title, .paging-copy .section-sub,
-      .ipp-copy .eyebrow, .ipp-copy .section-title, .ipp-copy .section-sub { text-align: center; }
-      .paging-bullets { align-items: center; }
-      .paging-bullet { text-align: left; }
-      .privacy-box { flex-direction: column; text-align: center; }
-      .pills { justify-content: center; }
-      .privacy-link { align-self: center; }
-      footer { flex-direction: column; align-items: center; text-align: center; }
+    @media (max-width: 470px) {
+      .demo-surface { border-radius: 27px; padding: 11px; }
+      .details { grid-template-columns: 1fr; gap: 16px; }
     }
   </style>
 </head>
-<body id="top">
-
-<!-- ─── Nav ─── -->
-<nav>
-  <a href="#top" class="logo">
-    <img src="RemindersPagerAppIcon.png" alt="Reminders Pager icon" />
-    Reminders Pager
-  </a>
-  <ul class="nav-links">
-    <li><a href="#paging">Paging</a></li>
-    <li><a href="#items-per-page">Items per page</a></li>
-    <li><a href="#privacy">Privacy</a></li>
-  </ul>
-  <a href="#download" class="nav-cta">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-    Availability
-  </a>
-</nav>
-
-<!-- ─── Hero ─── -->
-<section class="hero">
-  <div class="hero-copy">
-    <div class="platform-badge">📱 For iPhone &amp; iPad</div>
-    <h1>Page through<br />your Reminders,<br /><span class="accent">right from your<br />Home Screen.</span></h1>
-    <p class="hero-desc">Page through your Apple Reminders and check off tasks right from your Home Screen.</p>
-    <div class="hero-actions">
-      <a href="#download" class="btn-appstore">
-        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        Check availability
-      </a>
-      <span class="free-tag">No sign-up needed</span>
-    </div>
-  </div>
-
-  <!-- Widget mockup -->
-  <div class="hero-visual">
-    <div class="homescreen">
-      <div class="hs-time">9:41 AM</div>
-
-      <div class="widget-card">
-        <div class="wc-header">
-          <div class="wc-list-name">Grocery List</div>
-          <div class="wc-arrows">
-            <div class="arrow-btn up">
-              <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
-            </div>
-            <div class="arrow-btn down">
-              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <img src="RemindersPagerAppIcon.png" width="35" height="35" alt="">
+      <span>Reminders Pager</span>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div>
+          <p class="eyebrow">A widget for Apple Reminders</p>
+          <h1 id="headline">Reminders, page by page.</h1>
+          <p class="intro">Browse your Apple Reminders and check them off without leaving your Home Screen.</p>
+        </div>
+        <figure class="demo" id="demo">
+          <div class="demo-surface">
+            <div class="widget" role="group" aria-label="Interactive medium widget demo" aria-describedby="demo-caption">
+              <div class="widget-layout">
+                <ul class="reminders" id="rows" aria-label="Sample reminders"></ul>
+                <div class="controls" aria-label="Page controls">
+                  <button class="arrow" id="previous" type="button" aria-label="Previous page" aria-controls="rows" aria-disabled="true">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 11 6-6 6 6"/></svg>
+                  </button>
+                  <button class="page-number" id="page" type="button" title="Refresh demo" aria-label="Refresh demo, page 1 of 3">1/3</button>
+                  <button class="arrow" id="next" type="button" aria-label="Next page" aria-controls="rows" aria-disabled="false">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+                  </button>
+                </div>
+                <div class="empty" id="empty" hidden>
+                  <span>No pending reminders 🎉</span>
+                  <button id="reset" type="button">Reset demo</button>
+                </div>
+              </div>
             </div>
           </div>
+          <figcaption class="caption" id="demo-caption"><strong>Try the widget.</strong> Tap the arrows to flip through sample reminders.</figcaption>
+          <p class="sr-only" id="status" role="status"></p>
+          <noscript><p class="caption">Enable JavaScript to try the interactive demo.</p></noscript>
+        </figure>
+      </section>
+      <section class="details" aria-label="About the app">
+        <div>
+          <h2>Make it yours</h2>
+          <p>Choose a list and a medium or large widget. Set the sort order, how many reminders to show, and whether to display due dates.</p>
         </div>
-        <div class="wc-rows">
-          <div class="wc-row">
-            <div class="wc-circle done">
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <span class="wc-label done">Oat milk</span>
-          </div>
-          <div class="wc-row">
-            <div class="wc-circle"></div>
-            <span class="wc-label">Sourdough bread</span>
-          </div>
-          <div class="wc-row">
-            <div class="wc-circle"></div>
-            <span class="wc-label">Greek yogurt</span>
-          </div>
-          <div class="wc-row">
-            <div class="wc-circle"></div>
-            <span class="wc-label">Cherry tomatoes</span>
-          </div>
-          <div class="wc-row">
-            <div class="wc-circle"></div>
-            <span class="wc-label">Sparkling water</span>
-          </div>
+        <div id="availability">
+          <h2>For iPhone and iPad</h2>
+          <p>The App Store link isn’t listed here yet.</p>
         </div>
-        <div class="wc-page-indicator">Page 1 of 2 · 9 reminders</div>
-      </div>
-
-      <div class="hs-icons">
-        <div class="app-icon">📷</div>
-        <div class="app-icon">💬</div>
-        <div class="app-icon">🎵</div>
-        <div class="app-icon">📅</div>
-      </div>
-    </div>
+      </section>
+    </main>
+    <footer id="privacy">The demo uses sample data only. The app asks for permission to read and update your Apple Reminders.</footer>
   </div>
-</section>
-
-<!-- ─── Paging feature (main) ─── -->
-<section class="paging-section" id="paging">
-  <div class="paging-inner">
-    <div class="paging-copy">
-      <p class="eyebrow">The core feature</p>
-      <h2 class="section-title">Browse your reminders<br />one page at a time.</h2>
-      <p class="section-sub">Tap the arrows to browse up to 100 incomplete reminders from your selected list, right from your Home Screen.</p>
-      <div class="paging-bullets">
-        <div class="paging-bullet">
-          <div class="bullet-icon">
-            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/><polyline points="18 21 12 15 6 21"/></svg>
-          </div>
-          <div>
-            <h4>Page up &amp; down freely</h4>
-            <p>Use the widget’s arrow buttons to move between pages.</p>
-          </div>
-        </div>
-        <div class="paging-bullet">
-          <div class="bullet-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div>
-            <h4>No need to open Reminders</h4>
-            <p>See what’s next without leaving your Home Screen.</p>
-          </div>
-        </div>
-        <div class="paging-bullet">
-          <div class="bullet-icon">
-            <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <div>
-            <h4>Mark complete right from the widget</h4>
-            <p>Tap the circle next to a reminder to mark it complete in Apple Reminders. You can undo it briefly from the widget.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- paging demo widget -->
-    <div class="paging-demo">
-      <div class="demo-widget">
-        <div class="demo-header">
-          <div class="demo-list-name">Work Tasks</div>
-          <div class="demo-arrows">
-            <div class="demo-arrow up">
-              <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
-            </div>
-            <div class="demo-arrow down">
-              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="demo-rows">
-          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Review PR #142</span></div>
-          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Update design doc</span></div>
-          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Reply to Sarah</span></div>
-          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Book team lunch</span></div>
-          <div class="demo-row"><div class="demo-circle"></div><span class="demo-label">Push staging build</span></div>
-        </div>
-        <div class="demo-page">Page <strong>2</strong> of 4 · 18 tasks total</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Items per page (second hero feature) ─── -->
-<section class="ipp-section" id="items-per-page">
-  <div class="ipp-inner">
-    <!-- visual side first on wide screens -->
-    <div class="ipp-visual">
-      <div class="size-card">
-        <div class="size-card-label">
-          Medium widget
-          <span>4–6 items / page</span>
-        </div>
-        <div class="size-rows">
-          <div class="size-row"><div class="size-row-fill" style="width:80%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:65%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:90%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:55%"></div></div>
-          <div class="size-row" style="opacity:0.35"><div class="size-row-fill" style="width:70%"></div></div>
-        </div>
-      </div>
-      <div class="size-card">
-        <div class="size-card-label">
-          Large widget
-          <span>10–14 items / page</span>
-        </div>
-        <div class="size-rows">
-          <div class="size-row"><div class="size-row-fill" style="width:80%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:65%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:90%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:55%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:70%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:40%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:85%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:60%"></div></div>
-          <div class="size-row"><div class="size-row-fill" style="width:75%"></div></div>
-          <div class="size-row" style="opacity:0.35"><div class="size-row-fill" style="width:50%"></div></div>
-          <div class="size-row" style="opacity:0.2"><div class="size-row-fill" style="width:80%"></div></div>
-        </div>
-      </div>
-      <div class="ipp-callout">
-        <span class="ci">💡</span>
-        <span>Long-press the widget and tap <strong>Edit Widget</strong> to configure items per page — no app needed.</span>
-      </div>
-    </div>
-
-    <div class="ipp-copy">
-      <p class="eyebrow">You're in control</p>
-      <h2 class="section-title">See as many — or as few — items as you want.</h2>
-      <p class="section-sub">Apple's widget gives you no choice. Reminders Pager lets you dial in exactly how many tasks appear per page, so the widget fits your screen and your workflow perfectly.</p>
-      <div class="paging-bullets">
-        <div class="paging-bullet">
-          <div class="bullet-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
-          </div>
-          <div>
-            <h4>Medium widget: 4–6 items</h4>
-            <p>Keep it compact. A focused 4-item view or pack in up to 6 — your call.</p>
-          </div>
-        </div>
-        <div class="paging-bullet">
-          <div class="bullet-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="13" x2="21" y2="13"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </div>
-          <div>
-            <h4>Large widget: 10–14 items</h4>
-            <p>Power users rejoice. See an entire page of tasks at once with the large size.</p>
-          </div>
-        </div>
-        <div class="paging-bullet">
-          <div class="bullet-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          </div>
-          <div>
-            <h4>Change anytime</h4>
-            <p>Long-press the widget to reconfigure. The whole setup lives in the widget itself — no separate settings app.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Other features ─── -->
-<section class="other-features-section">
-  <p class="eyebrow" style="margin-bottom:0.6rem">More features</p>
-  <h2 class="section-title" style="margin-bottom:2.5rem">Everything else you get</h2>
-  <div class="other-grid">
-    <div class="other-card">
-      <div class="other-icon">📋</div>
-      <div>
-        <h3>Choose any Reminders list</h3>
-        <p>Display any list from Apple Reminders. Configure each widget independently.</p>
-      </div>
-    </div>
-    <div class="other-card">
-      <div class="other-icon">🪟</div>
-      <div>
-        <h3>Multiple widget instances</h3>
-        <p>Add as many widgets as you like, each showing a different list.</p>
-      </div>
-    </div>
-    <div class="other-card">
-      <div class="other-icon">➕</div>
-      <div>
-        <h3>Optional quick-add button</h3>
-        <p>Enable a + button to jump straight to Apple Reminders and add a new task fast.</p>
-      </div>
-    </div>
-    <div class="other-card">
-      <div class="other-icon">📐</div>
-      <div>
-        <h3>Medium &amp; large sizes</h3>
-        <p>Pick whichever widget size fits your Home Screen layout best.</p>
-      </div>
-    </div>
-    <div class="other-card">
-      <div class="other-icon">↕️</div>
-      <div>
-        <h3>Sort reminders your way</h3>
-        <p>Sort by due date, priority, title, or creation date. Each widget can use a different order.</p>
-      </div>
-    </div>
-    <div class="other-card">
-      <div class="other-icon">📅</div>
-      <div>
-        <h3>Due dates &amp; priorities at a glance</h3>
-        <p>Show due dates when you want them and spot priority reminders by their exclamation marks.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Privacy ─── -->
-<section class="privacy-section" id="privacy">
-  <div class="privacy-box">
-    <div class="privacy-icon">🔒</div>
-    <div class="privacy-copy">
-      <h2>How Reminders Pager uses your reminders</h2>
-      <p>With your permission, Reminders Pager reads your Apple Reminders to display them in the widget. When you check off a task, it updates that reminder in Apple Reminders. You can revoke access in your device’s Settings.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Download ─── -->
-<section class="download-section" id="download">
-  <div class="download-box">
-    <img src="RemindersPagerAppIcon.png" alt="Reminders Pager" class="download-icon" />
-    <h2>Reminders Pager</h2>
-    <p>A Home Screen widget for Apple Reminders on iPhone and iPad.</p>
-    <p class="download-note">The App Store link isn’t listed here yet.</p>
-  </div>
-</section>
-
-<!-- ─── Footer ─── -->
-<footer>
-  <span>&copy; 2026 Reminders Pager. All rights reserved.</span>
-  <div class="footer-links">
-    <a href="#privacy">Privacy</a>
-    <a href="#download">Availability</a>
-  </div>
-</footer>
-
+  <script>
+    (() => {
+      const samples = [
+        ['Buy groceries', 'Today'], ['Call dentist', ''], ['Finish report', 'Yesterday', '!!', true],
+        ['Walk the dog', '6:00 PM'], ['Read a chapter', ''],
+        ['Reply to emails', 'Today', '!'], ['Water the plants', 'Tomorrow'], ['Pick up package', ''],
+        ['Book train tickets', 'Tomorrow', '!!!'], ['Clean the kitchen', ''],
+        ['Update budget', ''], ['Send meeting notes', 'Today'], ['Order supplies', '']
+      ];
+      const perPage = 5;
+      const rows = document.querySelector('#rows');
+      const previous = document.querySelector('#previous');
+      const next = document.querySelector('#next');
+      const pageButton = document.querySelector('#page');
+      const status = document.querySelector('#status');
+      const controls = document.querySelector('.controls');
+      const empty = document.querySelector('#empty');
+      const reset = document.querySelector('#reset');
+      const removed = new Set();
+      const pending = new Map();
+      let page = 0;
+      const items = () => samples.map((_, id) => id).filter(id => !removed.has(id));
+      function makeSpan(className, value) {
+        const span = document.createElement('span');
+        span.className = className;
+        if (value) span.textContent = value;
+        return span;
+      }
+      function renderRows(ids) {
+        rows.replaceChildren();
+        for (const id of ids) {
+          const [name, due, priority, overdue] = samples[id];
+          const row = document.createElement('li');
+          row.className = 'row';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'reminder';
+          button.dataset.id = id;
+          button.setAttribute('aria-pressed', String(pending.has(id)));
+          button.setAttribute('aria-label', [name, due, priority ? 'priority ' + priority.length : ''].filter(Boolean).join(', '));
+          const circle = makeSpan('circle');
+          circle.setAttribute('aria-hidden', 'true');
+          const title = makeSpan('reminder-title');
+          if (priority) title.append(makeSpan('priority', priority));
+          title.append(document.createTextNode(name));
+          button.append(circle, title);
+          if (due) button.append(makeSpan('due' + (overdue && !pending.has(id) ? ' overdue' : ''), due));
+          row.append(button);
+          rows.append(row);
+        }
+      }
+      function render() {
+        const available = items();
+        const total = Math.max(1, Math.ceil(available.length / perPage));
+        page = Math.min(page, total - 1);
+        rows.hidden = controls.hidden = !available.length;
+        empty.hidden = Boolean(available.length);
+        previous.setAttribute('aria-disabled', String(page === 0));
+        next.setAttribute('aria-disabled', String(page >= total - 1));
+        pageButton.textContent = (page + 1) + '/' + total;
+        pageButton.setAttribute('aria-label', 'Refresh demo, page ' + (page + 1) + ' of ' + total);
+        renderRows(available.slice(page * perPage, (page + 1) * perPage));
+        return 'Page ' + (page + 1) + ' of ' + total;
+      }
+      function move(delta, button) {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        page += delta;
+        status.textContent = render();
+      }
+      previous.addEventListener('click', () => move(-1, previous));
+      next.addEventListener('click', () => move(1, next));
+      pageButton.addEventListener('click', () => { status.textContent = 'Refreshed. ' + render(); });
+      rows.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-id]');
+        if (!button) return;
+        const id = Number(button.dataset.id);
+        if (pending.has(id)) {
+          clearTimeout(pending.get(id));
+          pending.delete(id);
+          button.setAttribute('aria-pressed', 'false');
+          if (samples[id][3]) button.querySelector('.due').classList.add('overdue');
+          status.textContent = 'Completion undone for ' + samples[id][0] + '.';
+          return;
+        }
+        button.setAttribute('aria-pressed', 'true');
+        button.querySelector('.due')?.classList.remove('overdue');
+        status.textContent = samples[id][0] + ' checked off. Tap it again to undo.';
+        pending.set(id, setTimeout(() => {
+          pending.delete(id);
+          removed.add(id);
+          const active = document.activeElement;
+          const focusedRow = active?.closest('#rows button');
+          const focusedId = focusedRow?.dataset.id;
+          render();
+          if (focusedRow) {
+            (empty.hidden ? rows.querySelector('button[data-id="' + focusedId + '"]') || rows.querySelector('button') : reset)?.focus();
+          }
+        }, 2200));
+      });
+      reset.addEventListener('click', () => {
+        removed.clear();
+        page = 0;
+        status.textContent = 'Demo reset. ' + render();
+        next.focus();
+      });
+      render();
+    })();
+  </script>
 </body>
 </html>
